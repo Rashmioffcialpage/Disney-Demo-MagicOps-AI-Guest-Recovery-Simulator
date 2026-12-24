@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: magicops
+      POSTGRES_PASSWORD: magicops_local_only
+      POSTGRES_DB: magicops
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - magicops-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U magicops -d magicops"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  magicops-postgres:

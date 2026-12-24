@@ -1,0 +1,42 @@
+{
+  "case_id": "CASE-001",
+  "scenario": "birthday_rescue",
+  "synthetic": true,
+  "park": {
+    "name": "Lantern Vale",
+    "timezone": "America/New_York"
+  },
+  "simulation_time": "2027-01-15T14:00:00-05:00",
+  "guest": {
+    "guest_id": "GUEST-001",
+    "display_name": "Morgan Chen",
+    "party_size": 4
+  },
+  "complaint": "Our prepaid attraction was cancelled. We have dinner at 6 PM and leave tomorrow morning. We are celebrating a birthday. Can someone help?",
+  "affected_booking": {
+    "booking_id": "BOOK-001",
+    "attraction_id": "ATTR-001",
+    "attraction_name": "Starlight Voyage",
+    "starts_at": "2027-01-15T15:00:00-05:00",
+    "party_size": 4,
+    "status": "cancelled",
+    "paid_amount_cents": 16000,
+    "currency": "USD"
+  },
+  "existing_reservations": [
+    {
+      "reservation_id": "DINING-001",
+      "kind": "dining",
+      "name": "Lantern Table",
+      "starts_at": "2027-01-15T18:00:00-05:00",
+      "ends_at": "2027-01-15T19:00:00-05:00",
+      "status": "confirmed"
+    }
+  ],
+  "hotel": {
+    "reservation_id": "HOTEL-001",
+    "checkout_at": "2027-01-16T09:00:00-05:00"
+  },
+  "prior_support_contacts": 2,
+  "notice": "Fictional portfolio scenario. Not affiliated with Disney. No real guest data or enterprise systems."
+}

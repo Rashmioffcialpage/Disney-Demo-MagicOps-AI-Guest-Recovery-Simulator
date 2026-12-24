@@ -1,0 +1,26 @@
+{
+  "policy_id": "LV-RECOVERY-001",
+  "version": 1,
+  "title": "Cancelled prepaid attraction replacement",
+  "fictional": true,
+  "effective_from": "2027-01-01T00:00:00-05:00",
+  "effective_until": "2028-01-01T00:00:00-05:00",
+  "rules": [
+    {
+      "id": "R1",
+      "text": "A cancelled attraction booking with a positive prepaid amount may be considered for one replacement for the same party."
+    },
+    {
+      "id": "R2",
+      "text": "Replacement slots must pass capacity and schedule checks, including a 30-minute transfer buffer."
+    },
+    {
+      "id": "R3",
+      "text": "An employee must approve the exact replacement before execution. Availability must be rechecked at execution."
+    },
+    {
+      "id": "R4",
+      "text": "Birthday celebrations and prior support contacts do not independently authorize compensation."
+    }
+  ]
+}
