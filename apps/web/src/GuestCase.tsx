@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 
 type GuestCaseData = {
+  title?: string
   case_id: string
   synthetic: boolean
   simulation_time: string
@@ -22,7 +23,7 @@ type GuestCaseData = {
   }[]
 }
 
-export default function GuestCase() {
+export default function GuestCase({ caseId = "CASE-001" }: { caseId?: string }) {
   const [data, setData] = useState<GuestCaseData | null>(null)
   const [error, setError] = useState('')
   const [attempt, setAttempt] = useState(0)
@@ -37,7 +38,7 @@ export default function GuestCase() {
       const timer = window.setTimeout(() => controller.abort(), 10_000)
 
       try {
-        const response = await fetch('/api/cases/CASE-001', {
+        const response = await fetch(caseId === 'CASE-001' ? '/api/cases/CASE-001' : `/api/demo/cases/${caseId}`,  {
           signal: controller.signal,
           cache: 'no-store',
         })
@@ -61,7 +62,7 @@ export default function GuestCase() {
       active = false
       controller.abort()
     }
-  }, [attempt])
+  }, [attempt, caseId])
 
   if (error) {
     return (
@@ -108,7 +109,7 @@ export default function GuestCase() {
         <span>{data.case_id}</span>
         <span className="status">{data.affected_booking.status}</span>
       </div>
-      <h3>Birthday Rescue</h3>
+      <h3>{data.title || "Birthday Rescue"}</h3>
       <p className="case-description">
         Booking and reservation details retrieved from the fictional park API.
       </p>
@@ -133,8 +134,9 @@ export default function GuestCase() {
         </div>
       </dl>
       <p className="muted">
-        Synthetic case · Fixed simulation clock · No booking changes made.
+        Synthetic case · Fixed simulation clock · Original incident details. Execution results appear in the workbench.
       </p>
     </article>
   )
 }
+

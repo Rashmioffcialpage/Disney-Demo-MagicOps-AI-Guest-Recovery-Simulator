@@ -117,3 +117,8 @@ footer { border-top: 1px solid #ffffff0d; display: flex; justify-content: space-
 .booking-confirmation { margin-top: 20px; background: #6ebf9710; border: 1px solid #8ed4b340; border-radius: 10px; padding: 20px; overflow-wrap: anywhere; }
 .booking-confirmation p { font-size: 12px; line-height: 1.8; }
 .approval-execution > .muted { overflow-wrap: anywhere; }
+
+
+.workspace-grid { align-items: start; }
+.demo-selector { margin-bottom:24px; }
+select { color:#f2edf9; background:#202338; border:1px solid #77718c; padding:12px; border-radius:8px; max-width:100%; margin:12px; }

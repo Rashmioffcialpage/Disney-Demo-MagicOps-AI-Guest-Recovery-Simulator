@@ -75,3 +75,9 @@ def investigate_case(case_id: str):
 from services.api.workflows import router as workflow_router
 
 app.include_router(workflow_router)
+
+
+from services.api.demo import router as demo_router
+app.include_router(demo_router)
+from services.api.lumi import router as lumi_router
+app.include_router(lumi_router)

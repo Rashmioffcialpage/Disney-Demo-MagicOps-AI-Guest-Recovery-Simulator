@@ -109,3 +109,30 @@ See `apps/web/public/images/CREDITS.md`.
 - Browser refresh recovery and a complete operational audit trail are
   future improvements.
 - This is a local prototype, not a production deployment.
+
+
+## Five guest demonstrations and policy RAG
+
+Choose a fictional guest and start a fresh demo run. Each run gets its own case,
+original booking IDs and inventory rows; existing results are preserved. The
+browser remembers the active case for the session. Scenarios cover a compatible
+replacement, closed alternatives, insufficient capacity, a dining conflict and
+timeout recovery. These are fictional guests, not authenticated employee accounts.
+
+The investigation retrieves versioned fictional policy passages using lexical BM25.
+Optional Gemini mode generates a structured explanation from the complaint,
+retrieved passages and backend-eligible options. Slot IDs and citation IDs are
+validated. The text itself still requires employee review. This is a bounded
+RAG-assisted workflow, not an autonomous multi-agent system or semantic search.
+Only the separate, explicitly approved execution endpoint can modify bookings.
+Refunds and manager assignment are not implemented.
+
+Install requirements, run `python scripts/configure_lumi.py`, restart the API,
+and select Gemini mode to test a live explanation. API quota may be used.
+No model call occurs during configuration or the automated tests. Provider failures
+leave simulator evidence available and visibly identify that generation failed.
+Keep `.env` private. A compatible model must be available for your account.
+
+Tests cover scenario eligibility, independent identifiers, retrieved citations,
+rejection of invented slots/citations and provider failure behavior. Database run
+creation and live Gemini generation also require a local end-to-end check.

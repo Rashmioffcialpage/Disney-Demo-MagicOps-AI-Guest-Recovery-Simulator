@@ -36,10 +36,14 @@ def policy():
     )
 
 
-def slots_from_db(conn):
+def slots_from_db(conn, case=None):
     rows = conn.execute(
         "SELECT * FROM attraction_slots ORDER BY slot_id"
     ).fetchall()
+    if case and case.get("_demo_slot_ids"):
+        rows = [r for r in rows if r["slot_id"] in case["_demo_slot_ids"]]
+    elif case:
+        rows = [r for r in rows if r["slot_id"].startswith("SLOT-")]
     return [
         {
             **row,
@@ -90,7 +94,7 @@ def public_booking(row):
 def investigate_current_state(case_id: str):
     with connect() as conn:
         case = case_from_db(conn, case_id)
-        slots = slots_from_db(conn)
+        slots = slots_from_db(conn, case)
         result = investigate(case, slots, policy())
         booking = conn.execute(
             "SELECT * FROM replacement_bookings WHERE case_id = %s",
@@ -119,7 +123,7 @@ def create_proposal(case_id: str, request: ProposalRequest):
         if existing:
             raise HTTPException(409, "This case already has a replacement booking.")
 
-        slots = slots_from_db(conn)
+        slots = slots_from_db(conn, case)
         current_policy = policy()
         option = compatible_option(
             case, slots, current_policy, request.slot_id
@@ -220,7 +224,7 @@ def execute_transaction(proposal_id, request_id):
         if prior:
             if prior["proposal_id"] != proposal_id:
                 raise HTTPException(409, "Request ID belongs to another proposal.")
-            return {**prior["result_data"], "idempotent_replay": True}
+            return {**prior["result_data"], "idempotent_replay": True, "capacity_decremented_now": False, "duplicate_prevented": True}
 
         approval = conn.execute(
             "SELECT * FROM proposal_approvals WHERE proposal_id = %s",
@@ -276,7 +280,7 @@ def execute_transaction(proposal_id, request_id):
             )
 
         option = compatible_option(
-            case, slots_from_db(conn), current_policy, proposal["slot_id"]
+            case, slots_from_db(conn, case), current_policy, proposal["slot_id"]
         )
         if option != snapshot["option"]:
             raise HTTPException(409, "Replacement details changed; review again.")
@@ -383,3 +387,4 @@ def case_bookings(case_id: str):
         "preserved_reservations": case["existing_reservations"],
         "environment": "simulator",
     }
+

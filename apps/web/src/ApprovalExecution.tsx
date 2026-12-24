@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
-type Props = { slotId: string }
+type Props = {
+  caseId?: string; slotId: string }
 
 type Proposal = {
   proposal_id: string
@@ -43,7 +44,7 @@ async function post(path: string, body: unknown) {
   return data
 }
 
-export default function ApprovalExecution({ slotId }: Props) {
+export default function ApprovalExecution({ slotId, caseId = "CASE-001" }: Props) {
   const [proposal, setProposal] = useState<Proposal | null>(null)
   const [reviewer, setReviewer] = useState('')
   const [consent, setConsent] = useState(false)
@@ -72,7 +73,7 @@ export default function ApprovalExecution({ slotId }: Props) {
 
   function prepare() {
     void perform(async () => {
-      const saved = await post('/cases/CASE-001/proposals', { slot_id: slotId })
+      const saved = await post(`/cases/${caseId}/proposals`, { slot_id: slotId })
       setProposal(saved)
       setRequestId(crypto.randomUUID())
       setConsent(false)
@@ -229,3 +230,4 @@ export default function ApprovalExecution({ slotId }: Props) {
     </section>
   )
 }
+

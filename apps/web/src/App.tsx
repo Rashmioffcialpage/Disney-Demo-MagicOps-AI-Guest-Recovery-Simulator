@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import DemoSelector from './DemoSelector'
 import './App.css'
 import InvestigationPanel from './InvestigationPanel'
 import GuestCase from './GuestCase'
@@ -40,6 +42,7 @@ function Lumi() {
 }
 
 export default function App() {
+  const [caseId, setCaseId] = useState(() => sessionStorage.getItem("magicops-case") || "CASE-001")
 
   return (
     <main>
@@ -107,8 +110,9 @@ export default function App() {
           <span className="subtle-badge">Investigation workspace</span>
         </div>
 
-        <div className="workspace-grid">
-          <GuestCase />
+        <DemoSelector onCase={setCaseId} />
+        <div className="workspace-grid" key={caseId}>
+          <GuestCase caseId={caseId} />
 
           <article className="card assistant-card">
             <div className="assistant-intro">
@@ -119,7 +123,7 @@ export default function App() {
                 <p>I’ll help gather the evidence. Your team stays in charge of the decision.</p>
               </div>
             </div>
-            <InvestigationPanel />
+            <InvestigationPanel caseId={caseId} />
 
           </article>
         </div>
@@ -132,3 +136,4 @@ export default function App() {
     </main>
   )
 }
+
